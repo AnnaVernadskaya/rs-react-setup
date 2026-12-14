@@ -57,3 +57,23 @@
 - **Concepts explained:** `useId` / wrapping `<input>` in `<label>` to avoid hard-coded duplicate ids.
 - **Skills used:** /review
 - **TODO:** label for the units `<select>`; refine the double-check justification; hard-coded `id="city"` (optional); build the search area + results area layout.
+
+## 2026-12-15 — Feature 2: layout, styles & review
+
+- **Did:** Student wrapped the input and the units `<select>` in `<label>` elements (no hard-coded ids), added `Header` / `Footer` components, a semantic layout (`header`, `main` with search and results `section`s, `footer`), a hint shown in the results area before the first search, a global stylesheet `src/styles/styles.css` imported in `main.tsx`, a background image and favicon reused from an earlier task (Country Search). AI review: `tsc`, tests, format, build and harness check pass; Oxlint warns that `SearchBar` exceeds `max-lines-per-function` (52 > 50); background PNG is ~1.5 MB.
+- **Options considered:** plain global CSS vs CSS Modules (criteria: class-name collisions between components, ease of writing); results area as part of `App` vs a separate component (react.dev "Adding styles", Vite CSS Modules).
+- **Decision & justification:**
+  - Plain global CSS — "the app is small, and for now it's more comfortable and clearer for me to organize"; student understands CSS Modules prevent class-name collisions.
+  - Keep both empty-city checks — "the submit guard is an extra safeguard for app logic: if someone later changes the button or removes `disabled`, an empty value still won't reach `App`."
+- **Concepts explained:** `useId` vs wrapping inputs in `<label>`; Vite processes asset URLs in `index.html` and CSS during build.
+- **Skills used:** /review
+- **TODO:** fix the Oxlint `max-lines-per-function` warning in `SearchBar`; optionally compress the background image; next — testing-strategy decision and tests for `SearchBar`.
+
+## 2026-12-15 — Feature 2 closed
+
+- **Did:** Student moved the units `onChange` logic into a named `handleUnitsChange(event: ChangeEvent<HTMLSelectElement>)` (same pattern as `handleSubmit`) and removed blank lines; Oxlint, Oxfmt, tests, `tsc` and harness check all clean. Feature 2 requirements met (storing units with a saved location comes with Feature 4).
+- **Options considered:** extract the handler into a named function vs a separate component (criteria: readability, what the line-count rule actually measures).
+- **Decision & justification:** Named handler — "same pattern as `handleSubmit`, so the linter is satisfied." Background image will be optimized before deploy — Deferred by student, revisit before deployment.
+- **Concepts explained:** nested handlers still count toward the component's line count — the warning was resolved mostly by removing blank lines; if the component grows, extract markup into a subcomponent or move pure functions outside the component.
+- **Skills used:** /review
+- **TODO:** optimize `bg.png` before deploy; next — testing-strategy decision and tests for `SearchBar`.
