@@ -1,20 +1,44 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import { SearchBar } from './components/SearchBar';
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import type { Units, SearchParams } from './types/weather';
+
 export function App() {
+  const [searchParams, setSearchParams] = useState<SearchParams | null>(null);
+
+  function handleSearch(city: string, units: Units) {
+    setSearchParams({ city, units });
+  }
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <div className="app">
+      <Header />
+
+      <main className="main">
+        <div className="dashboard">
+          <section className="search-section">
+            <h2>Search for a city</h2>
+            <SearchBar onSearch={handleSearch} />
+          </section>
+
+          <section className="results-section">
+            <h2>Current weather</h2>
+
+            {searchParams === null ? (
+              <p className="search-hint">Search for a city to see its current weather.</p>
+            ) : (
+              <div className="weather-card">
+                <p>
+                  City: {searchParams.city}, Units: {searchParams.units}
+                </p>
+              </div>
+            )}
+          </section>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
   );
 }
