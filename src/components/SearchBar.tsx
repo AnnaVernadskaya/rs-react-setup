@@ -21,30 +21,35 @@ export function SearchBar(props: SearchBarProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="city">City</label>
+    <form className="search-form" onSubmit={handleSubmit}>
+      <label className="form-field">
+        <span>City</span>
 
-      <input
-        id="city"
-        type="text"
-        placeholder="Enter city"
-        value={city}
-        onChange={(event) => setCity(event.target.value)}
-      />
+        <input
+          type="text"
+          placeholder="Enter city"
+          value={city}
+          onChange={(event) => setCity(event.target.value)}
+        />
+      </label>
 
-      <select
-        value={units}
-        onChange={(event) => {
-          const value = event.target.value;
+      <label className="form-field">
+        <span>Units</span>
 
-          if (value === 'metric' || value === 'imperial') {
-            setUnits(value);
-          }
-        }}
-      >
-        <option value="metric">Celsius</option>
-        <option value="imperial">Fahrenheit</option>
-      </select>
+        <select
+          value={units}
+          onChange={(event) => {
+            const value = event.target.value;
+
+            if (value === 'metric' || value === 'imperial') {
+              setUnits(value);
+            }
+          }}
+        >
+          <option value="metric">Celsius (°C)</option>
+          <option value="imperial">Fahrenheit (°F)</option>
+        </select>
+      </label>
 
       <button disabled={city.trim() === ''} type="submit">
         Search
